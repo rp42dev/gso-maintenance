@@ -1,18 +1,23 @@
 /* GSO temporary maintenance page
-   Black & white foundation, GSO yellow accent (#FFB300 - #FFB81C).
-   Mobile-first, self-contained, no external dependencies. */
+   Layout-only refinement. Brand preserved: black & white foundation,
+   GSO yellow accent (#FFB300, hover #FFB81C). Mobile-first, self-contained,
+   no external dependencies, no gradients. */
 
 :root {
   --black: #000000;
   --white: #ffffff;
-  --gso-yellow: #FFB300;      /* GSO yellow accent (low end) */
-  --gso-yellow-strong: #FFB81C; /* GSO yellow accent (high end) */
-  --ink: #0a0a0a;             /* near-black text */
-  --muted: #6b6b6b;           /* secondary text on white */
-  --on-dark-muted: #bdbdbd;   /* secondary text on black */
-  --hairline: #e4e4e4;        /* light rule on white */
+  --gso-yellow: #FFB300;        /* GSO yellow accent */
+  --gso-yellow-strong: #FFB81C; /* accent hover */
+  --ink: #0a0a0a;               /* near-black text */
+  --muted: #6b6b6b;             /* secondary text on white */
+  --on-dark-muted: #bdbdbd;     /* secondary text on black */
+  --hairline: #e4e4e4;          /* light rule on white */
   --maxw: 60rem;
+  --hero-maxw: 46rem;
+  --radius: 0.75rem;
+  --radius-sm: 0.4rem;
   --space: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(2.25rem, 6vw, 4.5rem);  /* not excessive on mobile */
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
     "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
 }
@@ -29,9 +34,14 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;          /* never horizontal-scroll the page */
 }
 
 img, svg { max-width: 100%; display: block; }
+
+/* Prevent long words / links / emails from forcing horizontal overflow ---- */
+h1, h2, p, li, a, .brand-name { overflow-wrap: break-word; }
+a { overflow-wrap: anywhere; }
 
 /* Accessibility ---------------------------------------------------------- */
 
@@ -43,7 +53,7 @@ img, svg { max-width: 100%; display: block; }
   background: var(--black);
   color: var(--white);
   padding: 0.6rem 1rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   transition: top 0.15s ease;
 }
@@ -61,36 +71,46 @@ a { color: inherit; }
 
 .site-header {
   border-bottom: 1px solid var(--hairline);
-  padding: 1.1rem var(--space);
+  padding: 1rem var(--space);
+  display: flex;
+  align-items: center;
+  justify-content: center;     /* balanced; reserve room for future nav */
+  min-height: 4.25rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
+  min-width: 0;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  font-size: clamp(0.82rem, 2.4vw, 0.98rem);
   color: var(--ink);
 }
 
 .brand-mark {
   display: inline-grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  flex: 0 0 auto;
+  width: 2.1rem;
+  height: 2.1rem;
   background: var(--black);
   color: var(--gso-yellow);
-  border-radius: 0.3rem;
+  border-radius: 0.4rem;
   font-weight: 800;
   font-size: 1.15rem;
   line-height: 1;
 }
 
+.brand-name { line-height: 1.1; }
+
 /* Layout ----------------------------------------------------------------- */
 
 .page {
+  width: 100%;
   max-width: var(--maxw);
+  min-width: 0;
   margin: 0 auto;
   padding: var(--space);
 }
@@ -98,12 +118,13 @@ a { color: inherit; }
 /* Hero ------------------------------------------------------------------- */
 
 .hero {
-  padding: clamp(3rem, 12vw, 7rem) 0 clamp(2.5rem, 8vw, 5rem);
+  text-align: center;          /* strong, centred, balanced hero */
+  padding: clamp(2.5rem, 9vw, 6rem) clamp(0rem, 3vw, 1.5rem) var(--section-space);
   border-bottom: 1px solid var(--hairline);
 }
 
 .eyebrow {
-  margin: 0 0 1.25rem;
+  margin: 0 auto 1.1rem;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -112,28 +133,36 @@ a { color: inherit; }
 }
 
 h1 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.1rem, 6vw, 3.6rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  font-weight: 800;
+  margin: 0 auto 1.1rem;
+  max-width: var(--hero-maxw); /* comfortable text width */
+  font-size: clamp(2rem, 6.2vw, 3.75rem); /* responsive headline */
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 800;            /* bold modern sans-serif */
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .lead {
-  margin: 0 0 1rem;
-  max-width: 42rem;
+  margin: 0 auto 0.85rem;
+  max-width: 40rem;
   color: var(--muted);
-  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-size: clamp(1.02rem, 2.1vw, 1.3rem);
+  line-height: 1.55;
 }
+.lead:last-of-type { margin-bottom: 0; }
+
+/* "GSO is still available while website is updated" note inside hero ------ */
+.hero .lead + .lead { color: var(--ink); }
 
 /* Calls to action -------------------------------------------------------- */
 
 .cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 2rem;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: clamp(1.5rem, 4vw, 2.25rem);
 }
 
 .btn {
@@ -141,11 +170,12 @@ h1 {
   align-items: center;
   justify-content: center;
   min-height: 3rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.4rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-sm);
   font-weight: 700;
   text-decoration: none;
   border: 1px solid transparent;
+  max-width: 100%;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -166,22 +196,32 @@ h1 {
 /* Contact ---------------------------------------------------------------- */
 
 .contact {
-  padding: clamp(2.5rem, 8vw, 4.5rem) 0;
+  padding: var(--section-space) 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
 h2 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  letter-spacing: -0.01em;
-  font-weight: 700;
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 750;
 }
 
 .contact-list {
   list-style: none;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.25rem;
   padding: 0;
   display: grid;
-  gap: 0.75rem;
+  gap: 0.6rem;
+  max-width: 32rem;
+}
+
+.contact-list li {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--white);
 }
 
 .contact-list a {
@@ -190,30 +230,101 @@ h2 {
   font-weight: 600;
   border-bottom: 2px solid var(--gso-yellow);
   padding-bottom: 1px;
-  overflow-wrap: anywhere;
 }
 .contact-list a:hover { border-bottom-color: var(--gso-yellow-strong); }
+
+/* contact@getgso.com primary prominence ---------------------------------- */
+.contact-list li.contact-primary {
+  border-color: var(--gso-yellow);
+  border-left: 3px solid var(--gso-yellow);
+  padding-left: 1.1rem;
+}
+.contact-list li.contact-primary a { font-weight: 750; font-size: 1.06rem; }
 
 .note {
   margin: 0;
   color: var(--muted);
   font-size: 0.95rem;
-  max-width: 42rem;
+  max-width: 44rem;
 }
+
+/* Enquiry / Google Forms conversion section ------------------------------ */
+
+.form-section {
+  /* main conversion section: white container, subtle border, rounded */
+  margin: var(--section-space) 0 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  border-top: 3px solid var(--gso-yellow); /* restrained accent */
+  min-width: 0;
+}
+
+.form-section h2 { margin-bottom: 0.6rem; }
+
+.form-intro {
+  margin: 0 0 1.5rem;
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 2vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.form-embed {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;            /* no horizontal overflow / clipping safeguard */
+  margin: 1.5rem 0 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+
+.form-embed iframe {
+  display: block;
+  width: 100%;
+  height: 909px;
+  border: 0;
+}
+
+.privacy {
+  margin: 1rem 0 0.85rem;
+  max-width: 48rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.privacy a { border-bottom: 1px solid var(--gso-yellow); text-decoration: none; }
+.privacy a:hover { border-bottom-color: var(--gso-yellow-strong); }
+
+.fallback {
+  margin: 0.85rem 0 0;
+  font-size: 0.98rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.fallback a { border-bottom: 2px solid var(--gso-yellow); text-decoration: none; }
+.fallback a:hover { border-bottom-color: var(--gso-yellow-strong); }
 
 /* Footer ----------------------------------------------------------------- */
 
 .site-footer {
   background: var(--black);
   color: var(--white);
-  padding: clamp(2rem, 6vw, 3rem) var(--space);
+  padding: clamp(1.75rem, 5vw, 2.75rem) var(--space);
+  margin-top: var(--section-space);
+  text-align: center;
 }
 
 .tagline {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.45rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--gso-yellow);
+  color: var(--gso-yellow);   /* GSO yellow accent on black */
   font-size: clamp(1.1rem, 2.5vw, 1.4rem);
 }
 
@@ -229,73 +340,38 @@ h2 {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Small screens ---------------------------------------------------------- */
+/* ---------------------------------------------------------------------- */
+/* Responsive breakpoints (mobile-first base above)                        */
+/* ---------------------------------------------------------------------- */
 
+/* Tablet ------------------------------------------------------------------ */
+@media (min-width: 48rem) {
+  .contact-list { max-width: 36rem; }
+}
+
+/* Small screens ---------------------------------------------------------- */
 @media (max-width: 30rem) {
   body { font-size: 1rem; }
-  .brand-name { font-size: 0.85rem; }
+  .brand-name { font-size: 0.82rem; letter-spacing: 0.04em; }
+  .brand-mark { width: 1.95rem; height: 1.95rem; }
+  /* buttons stack + resize on small screens */
+  .cta-row { flex-direction: column; align-items: stretch; }
   .btn { width: 100%; }
-  .cta-row { flex-direction: column; }
+  /* avoid excessive vertical spacing on mobile */
+  .hero { padding-top: clamp(2rem, 7vw, 3rem); }
+  .form-embed iframe { height: 1000px; } /* a little extra height on small screens */
+}
+
+/* Very small screens ----------------------------------------------------- */
+@media (max-width: 22rem) {
+  .page { padding: 1rem; }
+  h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
 }
 
 /* Print ------------------------------------------------------------------ */
 
 @media print {
-  .site-header, .site-footer, .cta-row { display: none; }
+  .site-header, .site-footer, .cta-row, .form-embed, .fallback { display: none; }
   body { color: #000; background: #fff; }
   a { text-decoration: underline; }
-}
-
-/* Google Forms enquiry section ----------------------------------------- */
-
-.form-section {
-  padding: clamp(2.5rem, 8vw, 4.5rem) 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.form-intro {
-  margin: 0 0 1.5rem;
-  max-width: 42rem;
-  color: var(--muted);
-  font-size: clamp(1.02rem, 2vw, 1.15rem);
-}
-
-.form-embed {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;            /* no horizontal overflow */
-  margin: 1.5rem 0 1rem;
-  border: 1px solid var(--hairline);
-  border-radius: 0.5rem;
-  background: var(--white);
-}
-
-.form-embed iframe {
-  display: block;
-  width: 100%;
-  height: 909px;
-  border: 0;
-}
-
-.privacy {
-  margin: 1rem 0 0.75rem;
-  max-width: 46rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.privacy a { border-bottom: 1px solid var(--gso-yellow); text-decoration: none; }
-.privacy a:hover { border-bottom-color: var(--gso-yellow-strong); }
-
-.fallback {
-  margin: 0.75rem 0 0;
-  font-size: 0.98rem;
-  color: var(--ink);
-}
-.fallback a { border-bottom: 2px solid var(--gso-yellow); text-decoration: none; overflow-wrap: anywhere; }
-.fallback a:hover { border-bottom-color: var(--gso-yellow-strong); }
-
-@media (max-width: 30rem) {
-  .form-embed iframe { height: 1000px; }   /* a little extra height on small screens */
 }
