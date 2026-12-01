@@ -245,3 +245,57 @@ h2 {
   body { color: #000; background: #fff; }
   a { text-decoration: underline; }
 }
+
+/* Google Forms enquiry section ----------------------------------------- */
+
+.form-section {
+  padding: clamp(2.5rem, 8vw, 4.5rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.form-intro {
+  margin: 0 0 1.5rem;
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 2vw, 1.15rem);
+}
+
+.form-embed {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;            /* no horizontal overflow */
+  margin: 1.5rem 0 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.5rem;
+  background: var(--white);
+}
+
+.form-embed iframe {
+  display: block;
+  width: 100%;
+  height: 909px;
+  border: 0;
+}
+
+.privacy {
+  margin: 1rem 0 0.75rem;
+  max-width: 46rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.privacy a { border-bottom: 1px solid var(--gso-yellow); text-decoration: none; }
+.privacy a:hover { border-bottom-color: var(--gso-yellow-strong); }
+
+.fallback {
+  margin: 0.75rem 0 0;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.fallback a { border-bottom: 2px solid var(--gso-yellow); text-decoration: none; overflow-wrap: anywhere; }
+.fallback a:hover { border-bottom-color: var(--gso-yellow-strong); }
+
+@media (max-width: 30rem) {
+  .form-embed iframe { height: 1000px; }   /* a little extra height on small screens */
+}
